@@ -18,7 +18,7 @@ PRODUCT_PACKAGES += \
     
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    vendor/xiaomi/mars-miuicamera
+    $(LOCAL_PATH)
 
 # Sysconfig
 PRODUCT_COPY_FILES += \
