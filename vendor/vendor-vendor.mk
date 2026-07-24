@@ -3,7 +3,10 @@
 #
 
 PRODUCT_SOONG_NAMESPACES += \
-    vendor/xiaomi/miuicamera-lisa/vendor
+    vendor/xiaomi/miuicamera-mars/vendor
+
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/miuicamera-mars/vendor/proprietary/product/etc/device_features/mars.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/device_features/mars.xml
 
 PRODUCT_PACKAGES += \
     libcamera_algoup_jni.xiaomi \
@@ -11,5 +14,4 @@ PRODUCT_PACKAGES += \
     libmicampostproc_client \
     vendor.xiaomi.hardware.campostproc@1.0_system \
     MiuiCamera \
-    camera_cnf.txt \
     st_license.lic

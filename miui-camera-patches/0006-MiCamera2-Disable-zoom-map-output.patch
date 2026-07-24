@@ -1,0 +1,35 @@
+From 5c3e7df8134d56846e6049150f6fa644a91f6af2 Mon Sep 17 00:00:00 2001
+From: Sado <sado@lineageos.org>
+Date: Fri, 24 Jul 2026 05:00:00 +0800
+Subject: [PATCH 6/6] MiCamera2: Disable zoom map output on mars
+
+The SM8350 camera stack removes Y2YMultiPreview while configuring the
+feature graph, but the request graph still expects it when the optional
+352x288 zoom map output is present. The mismatch prevents the rear camera
+from starting.
+
+Drop only the optional zoom map surface. The primary preview and capture
+outputs are left unchanged.
+---
+ .../com/android/camera2/MiCamera2.smali       | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/camera2/MiCamera2.smali b/smali_classes2/com/android/camera2/MiCamera2.smali
+index 6018a14a..fdb7219b 100644
+--- a/smali_classes2/com/android/camera2/MiCamera2.smali
++++ b/smali_classes2/com/android/camera2/MiCamera2.smali
+@@ -8608,7 +8608,11 @@
+ 
+     move/from16 v3, p3
+ 
+-    move-object/from16 v4, p4
++    # mars' SM8350 camera stack cannot build the optional multi-preview
++    # feature graph used by the zoom-map surface.
++    const/16 p4, 0x0
++
++    const/4 v4, 0x0
+ 
+     move/from16 v5, p5
+ 
+-- 
+2.51.2

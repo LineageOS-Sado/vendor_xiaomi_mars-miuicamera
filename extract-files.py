@@ -18,7 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'vendor/xiaomi/miuicamera-lisa',
+    'vendor/xiaomi/miuicamera-mars',
 ]
 
 
@@ -45,8 +45,8 @@ blob_fixups: blob_fixups_user_type = {
 
 module = ExtractUtilsModule(
     'vendor',
-    'xiaomi/miuicamera-lisa',
-    device_rel_path='vendor/xiaomi/miuicamera-lisa',
+    'xiaomi/miuicamera-mars',
+    device_rel_path='vendor/xiaomi/miuicamera-mars',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
